@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANAD | Premium Moroccan Streetwear</title>
+    <meta name="description" content="SANAD - Redefining Moroccan Streetwear. High-quality clothing, fast delivery, and cash on delivery.">
+    <meta name="keywords" content="SANAD, Clothing, Morocco, Streetwear, Fashion, Hoodie, Tracksuit">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Custom Styles & Config -->
+    <style>
+        :root {
+            --color-gold: #D4AF37;
+            --color-black: #111111;
+            --color-gray: #f4f4f4;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: var(--color-black);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #000;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom-container:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#111111',
+                            gold: '#D4AF37',
+                            gray: '#F9FAFB'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-gray-100 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-12">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="h-10 w-10 bg-black rounded-full flex items-center justify-center text-white font-heading font-bold text-xl border-2 border-brand-gold">
+                        SD
+                    </div>
+                    <div class="hidden md:block">
+                        <span class="font-heading text-2xl font-bold tracking-widest text-black">SANAD</span>
+                        <span class="text-sm text-gray-500 block -mt-1 font-arabic text-right">سند</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-sm font-medium hover:text-brand-gold transition-colors uppercase tracking-wide">Home</a>
+                    <a href="#collection" class="text-sm font-medium hover:text-brand-gold transition-colors uppercase tracking-wide">Collection</a>
+                    <a href="#about" class="text-sm font-medium hover:text-brand-gold transition-colors uppercase tracking-wide">About</a>
+                    <a href="#reviews" class="text-sm font-medium hover:text-brand-gold transition-colors uppercase tracking-wide">Why Us</a>
+                    <a href="https://wa.me/212783978770" target="_blank" class="bg-black text-white px-6 py-2 rounded-none font-heading uppercase tracking-wider hover:bg-brand-gold hover:text-black transition-colors duration-300">
+                        Order Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-black focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-white w-full h-full flex flex-col justify-center items-center gap-8 md:hidden">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-black">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <a href="#home" class="mobile-link text-3xl font-heading font-bold uppercase hover:text-brand-gold">Home</a>
+        <a href="#collection" class="mobile-link text-3xl font-heading font-bold uppercase hover:text-brand-gold">Collection</a>
+        <a href="#about" class="mobile-link text-3xl font-heading font-bold uppercase hover:text-brand-gold">About</a>
+        <a href="#reviews" class="mobile-link text-3xl font-heading font-bold uppercase hover:text-brand-gold">Why Us</a>
+        <a href="#contact" class="mobile-link text-3xl font-heading font-bold uppercase hover:text-brand-gold">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?q=80&w=2574&auto=format&fit=crop" alt="Urban Streetwear Morocco" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <span class="fade-in-up block text-brand-gold font-heading tracking-[0.3em] uppercase mb-4 text-sm md:text-base">Est. 2024 | Morocco</span>
+            <h1 class="fade-in-up text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white mb-6 leading-tight uppercase">
+                Elevate Your <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Streetwear</span>
+            </h1>
+            <p class="fade-in-up text-gray-200 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">
+                Premium quality fits designed for the modern generation. 
+                <span class="block font-arabic mt-2 text-xl">أحسن جودة بأفضل ثمن</span>
+            </p>
+            <div class="fade-in-up flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#collection" class="bg-white text-black px-8 py-4 font-heading font-bold uppercase tracking-wider hover:bg-brand-gold transition-colors duration-300 min-w-[180px]">
+                    Shop Now
+                </a>
+                <a href="https://wa.me/212783978770?text=Hello%20SANAD,%20I%20want%20to%20order..." class="border-2 border-white text-white px-8 py-4 font-heading font-bold uppercase tracking-wider hover:bg-white hover:text-black transition-colors duration-300 min-w-[180px] flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Banner -->
+    <div class="bg-black text-white py-6 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-800">
+                <div class="p-4 flex flex-col items-center">
+                    <svg class="w-8 h-8 text-brand-gold mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <h3 class="font-heading font-bold uppercase">Fast Delivery</h3>
+                    <p class="text-sm text-gray-400 mt-1">24-48 Hours Nationwide</p>
+                </div>
+                <div class="p-4 flex flex-col items-center">
+                    <svg class="w-8 h-8 text-brand-gold mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <h3 class="font-heading font-bold uppercase">Premium Quality</h3>
+                    <p class="text-sm text-gray-400 mt-1">Best fabrics guaranteed</p>
+                </div>
+                <div class="p-4 flex flex-col items-center">
+                    <svg class="w-8 h-8 text-brand-gold mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <h3 class="font-heading font-bold uppercase">Cash on Delivery</h3>
+                    <p class="text-sm text-gray-400 mt-1">Pay when you receive it</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 fade-in-up">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-gold/20 z-0"></div>
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=2670&auto=format&fit=crop" alt="Brand Philosophy" class="relative z-10 w-full shadow-2xl grayscale hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-black z-0"></div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 fade-in-up">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-[2px] w-12 bg-black"></div>
+                        <span class="uppercase tracking-widest text-sm font-bold">About SANAD</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-heading font-bold mb-6 uppercase leading-none">
+                        More Than Just <br> <span class="text-brand-gold">Clothing</span>
+                    </h2>
+                    <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+                        At SANAD (سند), we believe in the power of simplicity and quality. Born in Morocco, our mission is to provide the modern generation with streetwear that speaks confidence without saying a word.
+                    </p>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        Every stitch is intentional. Every fabric is chosen for comfort and durability. We don't just sell clothes; we offer a standard of excellence at a price that respects your wallet.
+                    </p>
+                    <div class="flex gap-4">
+                         <div class="text-center px-4 py-2 border border-gray-200">
+                             <span class="block font-heading font-bold text-2xl">100%</span>
+                             <span class="text-xs text-gray-500 uppercase">Moroccan</span>
+                         </div>
+                         <div class="text-center px-4 py-2 border border-gray-200">
+                            <span class="block font-heading font-bold text-2xl">48h</span>
+                            <span class="text-xs text-gray-500 uppercase">Delivery</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews / Social Proof -->
+    <section id="reviews" class="py-20 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold uppercase">Trusted by Moroccans</h2>
+                <p class="text-gray-500 font-arabic text-xl mt-2">آراء زبنائنا الكرام</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-gray-50 p-8 rounded-sm fade-in-up">
+                    <div class="flex items-center gap-1 mb-4 text-brand-gold">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"Ordered the hoodie on Tuesday, received it on Thursday in Casablanca. The quality is honestly better than expected for the price."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-bold text-gray-600">M</div>
+                        <div>
+                            <h4 class="font-bold text-sm uppercase">Mehdi B.</h4>
+                            <span class="text-xs text-gray-500">Casablanca</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-gray-50 p-8 rounded-sm fade-in-up">
+                    <div class="flex items-center gap-1 mb-4 text-brand-gold">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"Best streetwear brand I've found in Morocco so far. The fabric is heavy and fits perfectly. Will definitely order again."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-bold text-gray-600">O</div>
+                        <div>
+                            <h4 class="font-bold text-sm uppercase">Omar K.</h4>
+                            <span class="text-xs text-gray-500">Rabat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-gray-50 p-8 rounded-sm fade-in-up">
+                    <div class="flex items-center gap-1 mb-4 text-brand-gold">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"Great customer service via WhatsApp. They helped me pick the right size. Payment on delivery makes it very safe."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-bold text-gray-600">S</div>
+                        <div>
+                            <h4 class="font-bold text-sm uppercase">Sarah M.</h4>
+                            <span class="text-xs text-gray-500">Marrakech</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="collection" class="py-20 bg-brand-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-heading font-bold uppercase mb-4">Latest Drops</h2>
+                <p class="text-gray-500 font-arabic text-xl">تشكيلة جديدة وحصرية</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="group bg-white p-4 fade-in-up shadow-sm hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative img-zoom-container aspect-[3/4] mb-4 bg-gray-100 overflow-hidden">
+                        <span class="absolute top-4 left-4 bg-brand-black text-white text-xs font-bold px-3 py-1 uppercase z-10">Best Seller</span>
+                        <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=2574&auto=format&fit=crop" alt="Signature Hoodie" class="w-full h-full object-cover object-center">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="font-heading text-xl font-bold uppercase">Signature Hoodie</h3>
+                            <p class="text-sm text-gray-500">Heavyweight Cotton</p>
+                        </div>
+                        <span class="font-heading font-bold text-lg">349 DH</span>
+                    </div>
+                    <div class="flex gap-2 mb-4">
+                        <span class="w-6 h-6 rounded-full bg-black border border-gray-300 cursor-pointer"></span>
+                        <span class="w-6 h-6 rounded-full bg-gray-400 border border-gray-300 cursor-pointer"></span>
+                        <span class="w-6 h-6 rounded-full bg-blue-900 border border-gray-300 cursor-pointer"></span>
+                    </div>
+                    <a href="https://wa.me/212783978770?text=Hello%20SANAD,%20I%20want%20to%20order%20the%20Signature%20Hoodie" target="_blank" class="block w-full bg-black text-white text-center py-3 font-heading uppercase font-bold tracking-wider hover:bg-brand-gold hover:text-black transition-colors">
+                        Buy via WhatsApp
+                    </a>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group bg-white p-4 fade-in-up shadow-sm hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative img-zoom-container aspect-[3/4] mb-4 bg-gray-100 overflow-hidden">
+                        <span class="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-3 py-1 uppercase z-10">New</span>
+                        <img src="https://images.unsplash.com/photo-1550246140-5119980d5252?q=80&w=2574&auto=format&fit=crop" alt="Urban Tracksuit" class="w-full h-full object-cover object-center">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="font-heading text-xl font-bold uppercase">Urban Tracksuit</h3>
+                            <p class="text-sm text-gray-500">Full Set</p>
+                        </div>
+                        <span class="font-heading font-bold text-lg">599 DH</span>
+                    </div>
+                    <div class="flex gap-2 mb-4">
+                        <span class="w-6 h-6 rounded-full bg-gray-800 border border-gray-300 cursor-pointer"></span>
+                        <span class="w-6 h-6 rounded-full bg-gray-200 border border-gray-300 cursor-pointer"></span>
+                    </div>
+                    <a href="https://wa.me/212783978770?text=Hello%20SANAD,%20I%20want%20to%20order%20the%20Urban%20Tracksuit" target="_blank" class="block w-full bg-black text-white text-center py-3 font-heading uppercase font-bold tracking-wider hover:bg-brand-gold hover:text-black transition-colors">
+                        Buy via WhatsApp
+                    </a>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group bg-white p-4 fade-in-up shadow-sm hover:shadow-xl transition-shadow duration-300">
+                    <div class="relative img-zoom-container aspect-[3/4] mb-4 bg-gray-100 overflow-hidden">
+                         <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=2680&auto=format&fit=crop" alt="Essential Tee" class="w-full h-full object-cover object-center">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="font-heading text-xl font-bold uppercase">Essential Tee</h3>
+                            <p class="text-sm text-gray-500">Oversized Fit</p>
+                        </div>
+                        <span class="font-heading font-bold text-lg">199 DH</span>
+                    </div>
+                    <div class="flex gap-2 mb-4">
+                        <span class="w-6 h-6 rounded-full bg-white border border-gray-300 cursor-pointer"></span>
+                        <span class="w-6 h-6 rounded-full bg-black border border-gray-300 cursor-pointer"></span>
+                    </div>
+                    <a href="https://wa.me/212783978770?text=Hello%20SANAD,%20I%20want%20to%20order%20the%20Essential%20Tee" target="_blank" class="block w-full bg-black text-white text-center py-3 font-heading uppercase font-bold tracking-wider hover:bg-brand-gold hover:text-black transition-colors">
+                        Buy via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="https://instagram.com/sanad_clothing" target="_blank" class="inline-block border-b-2 border-black pb-1 font-heading font-bold uppercase hover:text-brand-gold hover:border-brand-gold transition-colors">
+                    View Full Collection on Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works (Steps) -->
+    <section class="py-20 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold uppercase">How to Order</h2>
+                <div class="h-1 w-20 bg-brand-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="fade-in-up">
+                    <div class="w-16 h-16 border-2 border-brand-gold rounded-full flex items-center justify-center text-2xl font-bold text-brand-gold mx-auto mb-6">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold uppercase mb-3">Choose Your Style</h3>
+                    <p class="text-gray-400">Browse our collection here or on Instagram and pick your favorite items.</p>
+                </div>
+                <div class="fade-in-up">
+                    <div class="w-16 h-16 border-2 border-brand-gold rounded-full flex items-center justify-center text-2xl font-bold text-brand-gold mx-auto mb-6">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold uppercase mb-3">Send a Message</h3>
+                    <p class="text-gray-400">Click the "Order" button to send us a WhatsApp message with your size and details.</p>
+                </div>
+                <div class="fade-in-up">
+                    <div class="w-16 h-16 border-2 border-brand-gold rounded-full flex items-center justify-center text-2xl font-bold text-brand-gold mx-auto mb-6">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold uppercase mb-3">Fast Delivery</h3>
+                    <p class="text-gray-400">We ship immediately. You check the quality and pay cash on delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Gallery Preview -->
+    <section class="py-4">
+        <div class="grid grid-cols-2 md:grid-cols-4">
+            <div class="aspect-square relative group overflow-hidden">
+                 <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?q=80&w=2574&auto=format&fit=crop" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                 <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                     <span class="text-white font-heading font-bold uppercase">@sanad_clothing</span>
+                 </div>
+            </div>
+            <div class="aspect-square relative group overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1512353087810-25dfcd100962?q=80&w=2574&auto=format&fit=crop" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                 <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                     <span class="text-white font-heading font-bold uppercase">@sanad_clothing</span>
+                 </div>
+           </div>
+           <div class="aspect-square relative group overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1555529733-0e670560f7e1?q=80&w=2574&auto=format&fit=crop" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                 <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                     <span class="text-white font-heading font-bold uppercase">@sanad_clothing</span>
+                 </div>
+            </div>
+            <div class="aspect-square relative group overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?q=80&w=2574&auto=format&fit=crop" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                 <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                     <span class="text-white font-heading font-bold uppercase">@sanad_clothing</span>
+                 </div>
+           </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold uppercase mb-8">Get In Touch</h2>
+            <p class="text-gray-600 mb-10">
+                Need help with sizing or have a question? We are available on WhatsApp 24/7.
+            </p>
+            
+            <div class="bg-white p-8 shadow-xl rounded-lg border border-gray-100">
+                <div class="flex flex-col md:flex-row items-center justify-around gap-8">
+                     <div class="text-center">
+                         <h4 class="font-bold uppercase text-lg mb-2">Call Us</h4>
+                         <a href="tel:+212783978770" class="text-xl font-heading text-gray-800 hover:text-brand-gold transition">0783-978770</a>
+                     </div>
+                     <div class="h-12 w-[1px] bg-gray-200 hidden md:block"></div>
+                     <div class="text-center">
+                        <h4 class="font-bold uppercase text-lg mb-2">Email</h4>
+                        <a href="mailto:contact@sanad.ma" class="text-lg text-gray-800 hover:text-brand-gold transition">contact@sanad.ma</a>
+                    </div>
+                    <div class="h-12 w-[1px] bg-gray-200 hidden md:block"></div>
+                    <div class="text-center">
+                        <h4 class="font-bold uppercase text-lg mb-2">Follow</h4>
+                        <a href="https://instagram.com/sanad_clothing" target="_blank" class="text-lg text-gray-800 hover:text-brand-gold transition">@sanad_clothing</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white pt-16 pb-8 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="h-8 w-8 bg-white rounded-full flex items-center justify-center text-black font-heading font-bold border border-brand-gold">
+                            SD
+                        </div>
+                        <span class="font-heading text-2xl font-bold uppercase">SANAD</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        The premium destination for Moroccan streetwear. Quality, Style, and Trust.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-heading font-bold uppercase mb-4 text-brand-gold">Shop</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#collection" class="hover:text-white transition">New Arrivals</a></li>
+                        <li><a href="#collection" class="hover:text-white transition">Hoodies</a></li>
+                        <li><a href="#collection" class="hover:text-white transition">Tracksuits</a></li>
+                        <li><a href="#collection" class="hover:text-white transition">T-Shirts</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold uppercase mb-4 text-brand-gold">Help</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#contact" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Delivery Info</a></li>
+                        <li><a href="#" class="hover:text-white transition">Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition">Size Guide</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold uppercase mb-4 text-brand-gold">Join the Movement</h4>
+                    <p class="text-gray-400 text-sm mb-4">Follow us for the latest drops.</p>
+                    <div class="flex gap-4">
+                        <a href="https://instagram.com/sanad_clothing" target="_blank" class="text-white hover:text-brand-gold transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="https://wa.me/212783978770" target="_blank" class="text-white hover:text-brand-gold transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; <span id="year"></span> SANAD Clothing. All Rights Reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky WhatsApp Button -->
+    <a href="https://wa.me/212783978770?text=Hello%20SANAD,%20I%20need%20assistance" class="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center animate-bounce">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+
+    <!-- JavaScript Functionality -->
+    <script>
+        // Year Update
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            menu.classList.toggle('open');
+        }
+
+        btn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        
+        // Close menu when link is clicked
+        links.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('py-4', 'py-2');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('py-2', 'py-4');
+            }
+        });
+
+        // Intersection Observer for Fade-in Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
